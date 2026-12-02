@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contestação do Ranking - EFICAZ Crefaz</title>
+  <style>
+    @font-face {
+      font-family: 'Anteb';
+      src: url('https://site.crefaz.com.br/parcerias/fonts/Anteb-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'Anteb';
+      src: url('https://site.crefaz.com.br/parcerias/fonts/Anteb-ExtraBold.otf') format('opentype');
+      font-weight: 800;
+      font-style: normal;
+    }
+
+    :root {
+      --azul-crefaz: #163056;
+      --azul-escuro: #0d2041;
+      --laranja-crefaz: #ef6b22;
+      --laranja-hover: #d85a14;
+      --laranja-claro: #f2e3d3;
+      --laranja-suave: #f9efe5;
+      --cinza-borda: #dce3ec;
+      --cinza-texto: #7C8591;
+      --cinza-suave: #EDF2F4;
+      --vermelho-erro: #dc2626;
+      --verde-sucesso: #1ba789;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Anteb', sans-serif;
+      background-color: var(--cinza-suave);
+      color: var(--azul-crefaz);
+      line-height: 1.5;
+      padding: 30px 16px 60px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Card Principal do Formulário */
+    .form-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 4px 24px rgba(13, 32, 65, 0.06);
+      border: 1px solid #edf1f7;
+    }
+
+    .form-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--azul-crefaz);
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .form-subtitle {
+      font-size: 16px;
+      color: var(--azul-crefaz);
+      margin-bottom: 12px;
+    }
+
+    .required-legend {
+      font-size: 13px;
+      color: var(--cinza-texto);
+      margin-bottom: 32px;
+    }
+
+    .required-legend span,
+    .req {
+      color: var(--laranja-crefaz);
+      font-weight: 600;
+    }
+
+    /* Grupos de Campo */
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--azul-crefaz);
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    /* Grids de Opções (Radio e Checkbox Cards) */
+    .options-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .options-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border: 2px solid var(--cinza-borda);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--azul-crefaz);
+      transition: all 0.2s ease;
+      background: #fff;
+      user-select: none;
+    }
+
+    .option-card:hover {
+      border-color: var(--azul-crefaz);
+    }
+
+    .option-card input[type="radio"],
+    .option-card input[type="checkbox"] {
+      accent-color: var(--laranja-crefaz);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-card.active {
+      border-color: var(--laranja-crefaz);
+      background-color: var(--laranja-suave);
+    }
+
+    /* Inputs, Textareas e Selects */
+    .form-control {
+      width: 100%;
+      padding: 16px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--azul-crefaz);
+      background-color: #ffffff;
+      border: 2px solid var(--cinza-borda);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control::placeholder {
+      color: #9aa6b8;
+    }
+
+    .form-control:focus {
+      border-color: var(--azul-crefaz);
+      box-shadow: 0 0 0 3px rgba(22, 48, 86, 0.08);
+    }
+
+    .form-control.is-invalid {
+      border-color: var(--laranja-crefaz);
+      background-color: #fffafa;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    select.form-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23163056' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    /* Upload de Arquivos (Até 3 arquivos, máx 10 MB cada) */
+    .upload-area {
+      border: 2px dashed var(--laranja-crefaz);
+      background-color: #fffaf7;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .upload-area:hover {
+      background-color: var(--laranja-suave);
+    }
+
+    .upload-area.is-invalid {
+      background-color: #fff5f5;
+    }
+
+    .upload-icon {
+      color: var(--laranja-crefaz);
+      margin-bottom: 8px;
+    }
+
+    .upload-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--azul-crefaz);
+      margin-bottom: 4px;
+    }
+
+    .upload-hint {
+      font-size: 12.5px;
+      color: var(--cinza-texto);
+    }
+
+    .file-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background-color: #f8fafd;
+      border: 2px solid var(--cinza-borda);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--azul-crefaz);
+      word-break: break-all;
+    }
+
+    .file-size {
+      font-weight: 400;
+      color: var(--cinza-texto);
+      font-size: 13px;
+    }
+
+    .btn-remove-file {
+      background: none;
+      border: none;
+      color: var(--laranja-crefaz);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-left: 12px;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    /* Mensagens de Erro e Alertas */
+    .error-msg {
+      display: none;
+      font-size: 13px;
+      color: var(--laranja-crefaz);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .server-alert {
+      display: none;
+      padding: 14px 16px;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      color: var(--laranja-crefaz);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .server-alert.visible {
+      display: block;
+    }
+
+    /* Botão Enviar */
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background-color: var(--laranja-crefaz);
+      color: #ffffff;
+      font-family: 'Anteb', sans-serif;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background-color: var(--laranja-hover);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    /* Tela de Sucesso */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .success-screen.visible {
+      display: block;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background-color: #e6f7f3;
+      color: var(--verde-sucesso);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .success-screen h2 {
+      font-size: 24px;
+      color: var(--azul-crefaz);
+      margin-bottom: 10px;
+    }
+
+    .success-screen p {
+      font-size: 16px;
+      color: var(--cinza-texto);
+      margin-bottom: 24px;
+    }
+
+    .btn-new-report {
+      padding: 12px 24px;
+      background-color: var(--azul-crefaz);
+      color: #fff;
+      font-family: 'Anteb', sans-serif;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Responsivo Mobile */
+    @media (max-width: 640px) {
+      .form-card {
+        padding: 24px 18px;
+      }
+
+      .form-title {
+        font-size: 24px;
+      }
+
+      .options-grid-2,
+      .options-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="form-card">
+
+      <!-- Tela de Sucesso -->
+      <div id="successScreen" class="success-screen" role="status" aria-live="polite">
+        <div class="success-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2>Contestação enviada com sucesso!</h2>
+        <p>Sua solicitação de revisão do ranking foi registrada e será analisada pelo time de Desenvolvimento de Canais.</p>
+        <button type="button" class="btn-new-report" id="btnNewReport">Enviar nova contestação</button>
+      </div>
+
+      <!-- Formulário Principal -->
+      <div id="formContainer">
+        <h1 class="form-title">Contestação do Ranking</h1>
+        <p class="form-subtitle">Após a divulgação do ranking oficial, os participantes poderão registrar solicitações de revisão em <strong>até 48 horas</strong>.</p>
+        <p class="required-legend"><span>*</span> Campos obrigatórios.</p>
+
+        <div id="serverAlert" class="server-alert" role="alert">
+          Não foi possível enviar sua contestação agora. Tente novamente em instantes.
+        </div>
+
+        <form id="contestacaoForm" novalidate enctype="multipart/form-data">
+          <!-- Campo honeypot anti-robô -->
+          <input type="text" name="website_url" id="honeypot" style="display:none;" tabindex="-1" autocomplete="off">
+
+          <!-- 1. Data da contestação -->
+          <div class="form-group">
+            <label class="form-label" for="dataContestacao">1. Data da contestação <span class="req">*</span></label>
+            <input type="date" id="dataContestacao" name="dataContestacao" class="form-control">
+            <p id="errData" class="error-msg">Informe a data da contestação.</p>
+          </div>
+
+          <!-- 2. Canal -->
+          <div class="form-group">
+            <label class="form-label">2. Canal <span class="req">*</span></label>
+            <div class="options-grid-2" id="grupoCanal">
+              <label class="option-card">
+                <input type="radio" name="canal" value="CORBAN">
+                <span>CORBAN</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="canal" value="CDC">
+                <span>CDC</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="canal" value="CFZ">
+                <span>CFZ</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="canal" value="TELEVENDAS">
+                <span>TELEVENDAS</span>
+              </label>
+            </div>
+            <p id="errCanal" class="error-msg">Selecione o seu canal.</p>
+          </div>
+
+          <!-- 3. Cargo -->
+          <div class="form-group">
+            <label class="form-label">3. Cargo <span class="req">*</span></label>
+            <div class="options-grid-2" id="grupoCargo">
+              <label class="option-card">
+                <input type="radio" name="cargo" value="GESTÃO">
+                <span>GESTÃO</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="cargo" value="SUPERVISOR">
+                <span>SUPERVISOR</span>
+              </label>
+            </div>
+            <p id="errCargo" class="error-msg">Selecione o seu cargo.</p>
+          </div>
+
+          <!-- 4. Nome completo do participante -->
+          <div class="form-group">
+            <label class="form-label" for="nomeParticipante">4. Nome completo do participante <span class="req">*</span></label>
+            <input type="text" id="nomeParticipante" name="nomeParticipante" class="form-control"
+              placeholder="Insira sua resposta">
+            <p id="errNome" class="error-msg">Informe seu nome completo.</p>
+          </div>
+
+          <!-- 5. Confirme seu e-mail corporativo -->
+          <div class="form-group">
+            <label class="form-label" for="emailCorporativo">5. Confirme seu e-mail corporativo <span class="req">*</span></label>
+            <input type="email" id="emailCorporativo" name="emailCorporativo" class="form-control"
+              placeholder="seu.nome@crefaz.com.br">
+            <p id="errEmail" class="error-msg">Informe um e-mail corporativo válido.</p>
+          </div>
+
+          <!-- 6. Mês do ranking contestado -->
+          <div class="form-group">
+            <label class="form-label" for="mesRanking">6. Mês do ranking contestado <span class="req">*</span></label>
+            <select id="mesRanking" name="mesRanking" class="form-control">
+              <option value="">Selecione o mês de referência</option>
+              <option value="MARÇO/2026">MARÇO/2026</option>
+              <option value="ABRIL/2026">ABRIL/2026</option>
+              <option value="MAIO/2026">MAIO/2026</option>
+              <option value="JUNHO/2026">JUNHO/2026</option>
+              <option value="JULHO/2026">JULHO/2026</option>
+              <option value="AGOSTO/2026">AGOSTO/2026</option>
+              <option value="SETEMBRO/2026">SETEMBRO/2026</option>
+              <option value="OUTUBRO/2026">OUTUBRO/2026</option>
+              <option value="NOVEMBRO/2026">NOVEMBRO/2026</option>
+              <option value="DEZEMBRO/2026">DEZEMBRO/2026</option>
+            </select>
+            <p id="errMes" class="error-msg">Selecione o mês do ranking contestado.</p>
+          </div>
+
+          <!-- 7. Indicador contestado (Múltipla escolha) -->
+          <div class="form-group">
+            <label class="form-label">7. Indicador contestado <span class="req">*</span></label>
+            <div class="options-grid-2" id="grupoIndicador">
+              <label class="option-card">
+                <input type="checkbox" name="indicador" value="TURNOVER">
+                <span>TURNOVER</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="indicador" value="TAXA DE OCUPAÇÃO">
+                <span>TAXA DE OCUPAÇÃO</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="indicador" value="PROSPECÇÃO">
+                <span>PROSPECÇÃO</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="indicador" value="OFENSORES">
+                <span>OFENSORES</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="indicador" value="PRODUÇÃO">
+                <span>PRODUÇÃO</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="indicador" value="PRODUTIVIDADE">
+                <span>PRODUTIVIDADE</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="indicador" value="DISTRIBUIÇÃO DE PRODUTIVIDADE">
+                <span>DISTRIBUIÇÃO DE PRODUTIVIDADE</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="indicador" value="MIX DE PRODUTOS">
+                <span>MIX DE PRODUTOS</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="indicador" value="POSITIVAÇÃO">
+                <span>POSITIVAÇÃO</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="indicador" value="SUPERAÇÃO DE LOGIN">
+                <span>SUPERAÇÃO DE LOGIN</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="indicador" value="UNICFAZ">
+                <span>UNICFAZ</span>
+              </label>
+            </div>
+            <p id="errIndicador" class="error-msg">Selecione pelo menos um indicador contestado.</p>
+          </div>
+
+          <!-- 8. Descrição divergência encontrada -->
+          <div class="form-group">
+            <label class="form-label" for="descricaoDivergencia">8. Descrição divergência encontrada <span class="req">*</span></label>
+            <textarea id="descricaoDivergencia" name="descricaoDivergencia" class="form-control"
+              placeholder="Descreva detalhadamente a divergência identificada no indicador..."></textarea>
+            <p id="errDescricao" class="error-msg">Descreva a divergência encontrada.</p>
+          </div>
+
+          <!-- 9. Print com a evidência do erro -->
+          <div class="form-group">
+            <label class="form-label">9. Print com a evidência do erro</label>
+            <input type="file" id="evidencias" name="evidencias" multiple
+              accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf,image/*,video/*,audio/*" style="display: none;">
+
+            <div class="upload-area" id="uploadDropzone">
+              <div class="upload-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <p class="upload-title">Carregar arquivo</p>
+              <p class="upload-hint">Limite de número de arquivos: 3 • Limite de tamanho do arquivo único: 10 MB • Tipos permitidos: Word, Excel, PPT, PDF, Imagem, Vídeo, Áudio.</p>
+            </div>
+
+            <div id="fileList" class="file-list"></div>
+            <p id="errAnexo" class="error-msg"></p>
+          </div>
+
+          <!-- 10. Declaro que as informações são verdadeiras -->
+          <div class="form-group">
+            <label class="form-label">10. Declaro que as informações são verdadeiras <span class="req">*</span></label>
+            <div class="options-grid-2" id="grupoDeclaracao">
+              <label class="option-card">
+                <input type="radio" name="declaracao" value="SIM">
+                <span>SIM</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="declaracao" value="NÃO">
+                <span>NÃO</span>
+              </label>
+            </div>
+            <p id="errDeclaracao" class="error-msg">Confirme que as informações são verdadeiras para prosseguir.</p>
+          </div>
+
+          <!-- Botão Enviar -->
+          <button type="submit" id="btnSubmit" class="btn-submit">Enviar contestação</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const form = document.getElementById('contestacaoForm');
+      const formContainer = document.getElementById('formContainer');
+      const successScreen = document.getElementById('successScreen');
+      const btnNewReport = document.getElementById('btnNewReport');
+      const btnSubmit = document.getElementById('btnSubmit');
+      const serverAlert = document.getElementById('serverAlert');
+
+      // Preenche a data atual por padrão no campo Data da Contestação
+      const dataContestacao = document.getElementById('dataContestacao');
+      const hoje = new Date();
+      const yyyy = hoje.getFullYear();
+      const mm = String(hoje.getMonth() + 1).padStart(2, '0');
+      const dd = String(hoje.getDate()).padStart(2, '0');
+      dataContestacao.value = `${yyyy}-${mm}-${dd}`;
+
+      // Destaque visual nos cards de Radio e Checkbox
+      document.querySelectorAll('.option-card input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          const groupName = radio.name;
+          document.querySelectorAll(`input[name="${groupName}"]`).forEach(r => {
+            r.closest('.option-card').classList.toggle('active', r.checked);
+          });
+        });
+      });
+
+      document.querySelectorAll('.option-card input[type="checkbox"]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          chk.closest('.option-card').classList.toggle('active', chk.checked);
+        });
+      });
+
+      // Gerenciamento de Upload (até 3 arquivos, máximo 10 MB cada)
+      const evidenciasInput = document.getElementById('evidencias');
+      const uploadDropzone = document.getElementById('uploadDropzone');
+      const fileListEl = document.getElementById('fileList');
+      const errAnexo = document.getElementById('errAnexo');
+
+      const MAX_FILES = 3;
+      const MAX_MB = 10;
+      const MAX_BYTES = MAX_MB * 1024 * 1024;
+      let selectedFiles = [];
+
+      uploadDropzone.addEventListener('click', () => evidenciasInput.click());
+
+      const renderFileList = () => {
+        fileListEl.innerHTML = '';
+        selectedFiles.forEach((file, index) => {
+          const sizeMB = (file.size / (1024 * 1024)).toFixed(2).replace('.', ',');
+          const item = document.createElement('div');
+          item.className = 'file-item';
+          item.innerHTML = `
+            <div class="file-info">
+              <span>${file.name}</span>
+              <span class="file-size">(${sizeMB} MB)</span>
+            </div>
+            <button type="button" class="btn-remove-file" data-index="${index}">Remover</button>
+          `;
+          fileListEl.appendChild(item);
+        });
+
+        fileListEl.querySelectorAll('.btn-remove-file').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-index'));
+            selectedFiles.splice(idx, 1);
+            errAnexo.classList.remove('visible');
+            uploadDropzone.classList.remove('is-invalid');
+            renderFileList();
+          });
+        });
+      };
+
+      evidenciasInput.addEventListener('change', () => {
+        errAnexo.classList.remove('visible');
+        uploadDropzone.classList.remove('is-invalid');
+
+        const newFiles = Array.from(evidenciasInput.files);
+        for (const file of newFiles) {
+          if (selectedFiles.length >= MAX_FILES) {
+            errAnexo.textContent = `Limite máximo de ${MAX_FILES} arquivos atingido.`;
+            errAnexo.classList.add('visible');
+            uploadDropzone.classList.add('is-invalid');
+            break;
+          }
+          if (file.size > MAX_BYTES) {
+            errAnexo.textContent = `O arquivo "${file.name}" excede o limite de ${MAX_MB} MB.`;
+            errAnexo.classList.add('visible');
+            uploadDropzone.classList.add('is-invalid');
+            continue;
+          }
+          selectedFiles.push(file);
+        }
+
+        evidenciasInput.value = '';
+        renderFileList();
+      });
+
+      // Validação e Envio
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        serverAlert.classList.remove('visible');
+
+        let firstErrorEl = null;
+        const setInvalid = (targetEl, errorEl, customMsg) => {
+          if (targetEl && targetEl.classList.contains('form-control')) {
+            targetEl.classList.add('is-invalid');
+          }
+          if (errorEl) {
+            if (customMsg) errorEl.textContent = customMsg;
+            errorEl.classList.add('visible');
+          }
+          if (!firstErrorEl) firstErrorEl = targetEl || errorEl;
+        };
+
+        document.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+        document.querySelectorAll('.error-msg').forEach(el => {
+          if (el !== errAnexo) el.classList.remove('visible');
+        });
+
+        // 1. Data da contestação
+        if (!dataContestacao.value) {
+          setInvalid(dataContestacao, document.getElementById('errData'));
+        }
+
+        // 2. Canal
+        if (!document.querySelector('input[name="canal"]:checked')) {
+          setInvalid(document.querySelector('#grupoCanal input'), document.getElementById('errCanal'));
+        }
+
+        // 3. Cargo
+        if (!document.querySelector('input[name="cargo"]:checked')) {
+          setInvalid(document.querySelector('#grupoCargo input'), document.getElementById('errCargo'));
+        }
+
+        // 4. Nome completo
+        const nomeParticipante = document.getElementById('nomeParticipante');
+        if (nomeParticipante.value.trim().length < 3) {
+          setInvalid(nomeParticipante, document.getElementById('errNome'));
+        }
+
+        // 5. E-mail corporativo
+        const emailCorporativo = document.getElementById('emailCorporativo');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        if (!emailRegex.test(emailCorporativo.value.trim())) {
+          setInvalid(emailCorporativo, document.getElementById('errEmail'));
+        }
+
+        // 6. Mês do ranking contestado
+        const mesRanking = document.getElementById('mesRanking');
+        if (!mesRanking.value) {
+          setInvalid(mesRanking, document.getElementById('errMes'));
+        }
+
+        // 7. Indicador contestado
+        if (document.querySelectorAll('input[name="indicador"]:checked').length === 0) {
+          setInvalid(document.querySelector('#grupoIndicador input'), document.getElementById('errIndicador'));
+        }
+
+        // 8. Descrição da divergência
+        const descricaoDivergencia = document.getElementById('descricaoDivergencia');
+        if (descricaoDivergencia.value.trim().length < 5) {
+          setInvalid(descricaoDivergencia, document.getElementById('errDescricao'));
+        }
+
+        // 10. Declaração de veracidade
+        const declaracaoSelecionada = document.querySelector('input[name="declaracao"]:checked');
+        if (!declaracaoSelecionada) {
+          setInvalid(document.querySelector('#grupoDeclaracao input'), document.getElementById('errDeclaracao'), 'Selecione uma opção.');
+        } else if (declaracaoSelecionada.value === 'NÃO') {
+          setInvalid(document.querySelector('#grupoDeclaracao input'), document.getElementById('errDeclaracao'), 'É necessário declarar que as informações são verdadeiras (SIM) para enviar.');
+        }
+
+        if (firstErrorEl) {
+          firstErrorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          firstErrorEl.focus();
+          return;
+        }
+
+        // Bloqueio anti-robô silencioso
+        if (document.getElementById('honeypot').value !== '') {
+          formContainer.style.display = 'none';
+          successScreen.classList.add('visible');
+          return;
+        }
+
+        // Simulação de envio
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = 'Enviando...';
+
+        setTimeout(() => {
+          btnSubmit.disabled = false;
+          btnSubmit.textContent = 'Enviar contestação';
+          formContainer.style.display = 'none';
+          successScreen.classList.add('visible');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 800);
+      });
+
+      // Nova contestação
+      btnNewReport.addEventListener('click', () => {
+        form.reset();
+        dataContestacao.value = `${yyyy}-${mm}-${dd}`;
+        document.querySelectorAll('.option-card.active').forEach(c => c.classList.remove('active'));
+        selectedFiles = [];
+        renderFileList();
+        errAnexo.classList.remove('visible');
+        successScreen.classList.remove('visible');
+        formContainer.style.display = 'block';
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
