@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eficaz | Programa de excelência da Crefaz</title>
+    <title>Ranking Eficaz | Programa de excelência da Crefaz</title>
 
     <link rel="shortcut icon" href="assets/favicon-crefaz-512px.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/font-anteb.css">
@@ -16,9 +16,11 @@
     :root {
         --azul-escuro: #0d2041;
         --azul-crefaz: #163056;
+        --azul-destaque: #2d61ad;
         --azul-suave: #f2f4fb;
         --laranja-crefaz: #ef6b22;
         --laranja-escuro: #b14008;
+        --laranja-suave: #f9efe5;
         --text-footer: #b6cceb;
         --cinza: #d9e0e4;
         --cinza-suave: #edf2f4;
@@ -45,7 +47,7 @@
     }
 
     .container {
-        max-width: 1100px;
+        max-width: 1200px;
         margin: 0 auto;
         display: flex;
         flex-wrap: wrap;
@@ -59,8 +61,6 @@
     }
 
     /* Textos */
-
-
     h1 {
         font-size: 45px;
         font-weight: 600;
@@ -99,7 +99,6 @@
     p {
         font-size: 1.1rem;
         color: var(--azul-crefaz);
-        font-weight: 300;
         line-height: 1.4;
         padding: 0;
         margin: 0 0 20px 0;
@@ -138,10 +137,6 @@
         letter-spacing: -1%;
     }
 
-    iframe {
-        font-family: 'Anteb', sans-serif;
-    }
-
     strong {
         font-weight: 700;
     }
@@ -154,24 +149,6 @@
     .darklight {
         color: var(--azul-crefaz);
         font-weight: bold;
-    }
-
-    /* Buttons */
-
-    .btn {
-        font-size: 1.2rem;
-        border: none;
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        align-items: center;
-        border-radius: 100px;
-        padding: 18px 20px;
-        cursor: pointer;
-        font-family: 'Anteb', sans-serif;
-        width: 300px;
-        height: 50px;
-        text-decoration: none;
     }
 
     .btn-primary {
@@ -252,7 +229,6 @@
             }
 
             @media (max-width: 767px) {
-
                 .heading {
                     width: 100%;
                 }
@@ -284,7 +260,7 @@
         </div>
     </section>
 
-    <!-- Planilha -->
+    <!-- Planilha / Tabelas HTML -->
     <section id="ranking" style="align-content: center;">
 
         <style>
@@ -306,6 +282,14 @@
                 width: 100%;
             }
 
+            .ranking-header span {
+                font-size: 38px;
+                line-height: 0.8;
+                text-anchor: start;
+                font-weight: 300;
+                opacity: 0.4;
+            }
+
             .ranking-header p {
                 text-align: center;
                 margin: 0;
@@ -316,47 +300,39 @@
                 max-width: 100%;
                 margin: 0px auto;
                 padding: 6px;
-
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 gap: 6px;
-
                 background: #ffffff;
-                border: 1px solid var(--cinza);
                 border-radius: 100px;
-                box-shadow: 0 8px 25px rgba(22, 48, 86, 0.08);
             }
 
             .ranking-tab {
                 min-width: 190px;
                 min-height: 48px;
                 padding: 12px 24px;
-
-                border: none;
+                border: 15px solid #ffffff;
                 border-radius: 100px;
-
-                background: transparent;
+                background: var(--azul-suave);
                 color: var(--azul-crefaz);
-
                 font-family: 'Anteb', sans-serif;
                 font-size: 1.2rem;
                 font-weight: 400;
-
                 cursor: pointer;
-                transition:
-                    background 0.25s ease,
-                    color 0.25s ease,
-                    transform 0.25s ease;
+                transition: all 0.4s;
             }
 
             .ranking-tab:hover {
-                background: var(--azul-suave);
+                background: #fff;
+                border: 15px solid var(--azul-suave);
+                color: var(--laranja-crefaz);
             }
 
             .ranking-tab.active {
                 background: var(--laranja-crefaz);
                 color: #ffffff;
+                border: 15px solid var(--cinza-suave);
             }
 
             .ranking-tab:focus-visible {
@@ -366,6 +342,10 @@
 
             .ranking-content {
                 width: 100%;
+                background: #fff;
+                padding: 30px;
+                border-radius: 20px;
+                box-shadow: 0 8px 25px rgba(22, 48, 86, 0.08);
             }
 
             .ranking-panel {
@@ -377,34 +357,242 @@
                 display: none;
             }
 
-            .ranking-panel-header {
-                margin-bottom: 18px;
-                text-align: center;
+            /* Ferramentas de Busca */
+            .tools-card {
+                padding: 20px 0;
+                display: flex;
+                align-items: end;
+                gap: 8px;
             }
 
-            .ranking-panel-header h3 {
-                margin-bottom: 6px;
-            }
-
-            .ranking-panel-header p {
-                margin: 0;
-            }
-
-            .planilha {
+            .input-group {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                text-align: left;
                 width: 100%;
-                overflow: hidden;
-                border-radius: 16px;
+            }
+
+            .input-group label {
+                color: #163056;
+                font-size: 15px;
+                font-weight: 600;
+            }
+
+            .input-group input {
+                width: 100%;
+                color: #163056;
+                padding: 10px 14px;
+                border: 2px solid var(--cinza);
+                border-radius: 12px;
                 background: #ffffff;
-                box-shadow: 0 12px 35px rgba(22, 48, 86, 0.1);
+                outline: none;
+                font-family: 'Anteb', sans-serif;
+                font-size: 16px;
+                height: 42px;
+                transition: border-color 0.2s ease;
             }
 
-            .planilha iframe {
-                display: block;
-                width: 100%;
-                min-height: 560px;
+            .input-group input:focus {
+                border-color: #ef6b22;
+                background: #fff;
+            }
+
+            .btn {
+                display: inline-flex;
+                justify-content: center;
+                gap: 10px;
+                align-items: center;
                 border: none;
-                margin: 0;
-                padding: 0;
+                border-radius: 12px;
+                padding: 10px 24px;
+                cursor: pointer;
+                font-size: 15px;
+                font-family: 'Anteb', sans-serif;
+                background: #ef6b22;
+                color: #fff;
+                height: 42px;
+                min-width: 170px;
+                text-decoration: none;
+                white-space: nowrap;
+                transition: filter 0.2s ease, transform 0.15s ease;
+            }
+
+            .btn:hover {
+                filter: brightness(0.92);
+            }
+
+            /* Wrapper da Tabela com Scroll Vertical Compacto e Horizontal Estilizado */
+            .table-wrap {
+                max-height: 430px;
+                overflow-x: auto;
+                overflow-y: auto;
+                border-radius: 12px;
+                border: 1px solid var(--cinza);
+                background: #ffffff;
+                scrollbar-width: thin;
+                scrollbar-color: var(--azul-destaque) #edf2f7;
+            }
+
+            .table-wrap::-webkit-scrollbar {
+                width: 10px;
+                height: 10px;
+            }
+
+            .table-wrap::-webkit-scrollbar-track {
+                background: #edf2f7;
+                border-radius: 10px;
+            }
+
+            .table-wrap::-webkit-scrollbar-thumb {
+                background: var(--azul-destaque);
+                border-radius: 10px;
+                border: 2px solid #edf2f7;
+            }
+
+            .table-wrap::-webkit-scrollbar-thumb:hover {
+                background: var(--laranja-crefaz);
+            }
+
+            .table-wrap::-webkit-scrollbar-corner {
+                background: #edf2f7;
+            }
+
+            .ranking-table {
+                width: 100%;
+                border-collapse: collapse;
+                min-width: 650px;
+            }
+
+            .ranking-table thead {
+                position: sticky;
+                top: 0;
+                z-index: 3;
+                background: #163056;
+                color: #fff;
+            }
+
+            .ranking-table th,
+            .ranking-table td {
+                padding: 13px 18px;
+                text-align: left;
+                font-size: 15px;
+                border-bottom: 1px solid #E4EBF3;
+                font-weight: 400;
+                white-space: nowrap;
+            }
+
+            .ranking-table th {
+                background-color: var(--azul-crefaz);
+                color: #ffffff;
+            }
+
+            .ranking-table th.col-destaque {
+                background: var(--laranja-crefaz);
+                color: #ffffff;
+            }
+
+            .ranking-table td {
+                background: #ffffff;
+                color: var(--azul-crefaz);
+            }
+
+            .ranking-table tbody tr:hover td {
+                background: #fff7f2;
+            }
+
+            /* Destaque exclusivo para 1º, 2º e 3º lugar */
+            .position-badge {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 82px;
+                padding: 6px 12px;
+                border-radius: 999px;
+                font-size: 13.5px;
+                letter-spacing: 0.4px;
+                white-space: nowrap;
+                color: #ffffff;
+            }
+
+            .position-badge {
+                background: var(--laranja-crefaz);
+                color: #fff;
+            }
+
+            .position-regular {
+                font-weight: 500;
+                padding-left: 6px;
+            }
+
+            .empty-message,
+            .loading-message {
+                display: none;
+                color: var(--azul-crefaz);
+                background: #f8fafc;
+                border: 1px dashed var(--cinza);
+                border-radius: 14px;
+                padding: 18px;
+                margin-top: 14px;
+                text-align: center;
+                font-size: 15px;
+            }
+
+            /* Seção de Contestação abaixo da tabela */
+            .contestacao-box {
+                margin-top: 22px;
+                padding: 18px 24px;
+                background: var(--azul-suave);
+                border: 1px solid #dce4f5;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                flex-wrap: wrap;
+            }
+
+            .contestacao-text {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .contestacao-text strong {
+                color: var(--azul-crefaz);
+                font-size: 16px;
+            }
+
+            .contestacao-text span {
+                color: #526580;
+                font-size: 14px;
+            }
+
+            .btn-contestacao {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 12px 24px;
+                border-radius: 999px;
+                background-color: var(--azul-crefaz);
+                color: #ffffff;
+                font-family: 'Anteb', sans-serif;
+                font-size: 15px;
+                text-decoration: none;
+                white-space: nowrap;
+                transition: background-color 0.2s ease, transform 0.15s ease;
+            }
+
+            .btn-contestacao:hover {
+                background-color: var(--laranja-crefaz);
+                color: #ffffff;
+            }
+
+            .table-info {
+                padding: 20px 0 0 0;
+                color: var(--azul-crefaz);
+                font-size: 14px;
             }
 
             @keyframes rankingFade {
@@ -426,150 +614,551 @@
 
                 .ranking-tabs {
                     width: 100%;
+                    flex-wrap: wrap;
+                    border-radius: 24px;
                 }
 
                 .ranking-tab {
-                    width: 50%;
+                    width: calc(50% - 6px);
                     min-width: 0;
                     min-height: 38px;
-                    padding: 12px 10px;
+                    padding: 10px 8px;
                     font-size: 1rem;
+                    border-width: 6px;
                 }
 
-                .planilha iframe {
-                    min-height: 520px;
+                .ranking-tab:hover,
+                .ranking-tab.active {
+                    border-width: 6px;
+                }
+
+                .ranking-content {
+                    padding: 20px 16px;
+                }
+
+                h1 {
+                    font-size: 26px;
+                }
+
+                .tools-card {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+
+                .table-wrap {
+                    max-height: 360px;
+                }
+
+                .btn,
+                .btn-contestacao {
+                    width: 100%;
+                }
+
+                .contestacao-box {
+                    flex-direction: column;
+                    align-items: flex-start;
                 }
             }
         </style>
+
         <div class="container">
             <div class="ranking-header">
-                <h1>Ranking Eficaz</h1>
-
-                <p>
-                    Confira os destaques dos canais da Crefaz.
-                </p>
-            </div>
-
-            <div class="ranking-tabs" role="tablist" aria-label="Período do ranking">
-                <button type="button" class="ranking-tab active" id="tabCorban" role="tab" aria-selected="true"
-                    aria-controls="rankingCorban" data-ranking-tab="rankingCorban">
-                    Corban
-                </button>
-
-                <button type="button" class="ranking-tab" id="tabCDC" role="tab" aria-selected="false"
-                    aria-controls="rankingCDC" data-ranking-tab="rankingCDC">
-                    CDC
-                </button>
-
-                <button type="button" class="ranking-tab" id="tabCFZ" role="tab" aria-selected="true"
-                    aria-controls="rankingCFZ" data-ranking-tab="rankingCFZ">
-                    CFZ
-                </button>
-
-                <button type="button" class="ranking-tab" id="tabInterno" role="tab" aria-selected="true"
-                    aria-controls="rankingInterno" data-ranking-tab="rankingInterno">
-                    Interno
-                </button>
+                <h1>Ranking Eficaz <span>|</span> Apuração Anual</h1>
+                <p>Confira os destaques dos canais da Crefaz.</p>
             </div>
 
             <div class="ranking-content">
 
+                <!-- Abas -->
+                <div class="ranking-tabs" role="tablist" aria-label="Canais do ranking">
+                    <button type="button" class="ranking-tab active" id="tabCorban" role="tab" aria-selected="true"
+                        aria-controls="rankingCorban" data-ranking-tab="rankingCorban">
+                        Corban
+                    </button>
+
+                    <button type="button" class="ranking-tab" id="tabCDC" role="tab" aria-selected="false"
+                        aria-controls="rankingCDC" data-ranking-tab="rankingCDC">
+                        CDC
+                    </button>
+
+                    <button type="button" class="ranking-tab" id="tabCFZ" role="tab" aria-selected="false"
+                        aria-controls="rankingCFZ" data-ranking-tab="rankingCFZ">
+                        CFZ
+                    </button>
+
+                    <button type="button" class="ranking-tab" id="tabInterno" role="tab" aria-selected="false"
+                        aria-controls="rankingInterno" data-ranking-tab="rankingInterno">
+                        Interno
+                    </button>
+                </div>
+
+                <!-- ================= ABA CORBAN ================= -->
                 <div class="ranking-panel active" id="rankingCorban" role="tabpanel" aria-labelledby="tabCorban">
-                    <div class="planilha">
-                        <iframe
-                            src="https://docs.google.com/spreadsheets/d/e/2PACX-1vT2plp5pKLfie10iwP0JmUcp-0bkeAwf1O2XVHp3IC78iJRCwpOxHF9PRGL7A9KrC2kKUcxFpICqscg/pubhtml?gid=1331015409&amp;single=true&amp;widget=true&amp;headers=false"
-                            title="Ranking Corban Eficaz" loading="eager"></iframe>
+                    <div class="tools-card">
+                        <div class="input-group">
+                            <label for="searchCorban">Buscar por nome</label>
+                            <input type="search" id="searchCorban" placeholder="Ex: Maria da Silva">
+                        </div>
+                        <button class="btn" type="button" id="clearCorban">Limpar busca</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="ranking-table" id="tableCorban">
+                            <thead>
+                                <tr>
+                                    <th class="col-destaque">Participante</th>
+                                    <th class="col-destaque">Posição no ranking</th>
+                                    <th class="col-destaque">Pontuação Final</th>
+                                    <th class="col-destaque">Meses Elegíveis</th>
+                                    <th>Acumulado Anual</th>
+                                    <th>Out/2026</th>
+                                    <th>Set/2026</th>
+                                    <th>Ago/2026</th>
+                                    <th>Jul/2026</th>
+                                    <th>Jun/2026</th>
+                                    <th>Mai/2026</th>
+                                    <th>Abr/2026</th>
+                                    <th>Mar/2026</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="col-participante">ALAN M. F. M.</td>
+                                    <td><span class="position-badge pos-2">2º Lugar</span></td>
+                                    <td>20,47</td>
+                                    <td>8</td>
+                                    <td>163,75</td>
+                                    <td>21,75</td>
+                                    <td>27,25</td>
+                                    <td>21,50</td>
+                                    <td>10,50</td>
+                                    <td>19,00</td>
+                                    <td>21,75</td>
+                                    <td>22,50</td>
+                                    <td>19,50</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="loading-message" id="loadingCorban">Carregando dados atualizados do ranking Corban...
+                    </div>
+                    <div class="empty-message" id="emptyCorban">Nenhum participante encontrado para essa busca.</div>
+
+                    <div class="contestacao-box">
+                        <div class="contestacao-text">
+                            <strong>Encontrou alguma divergência?</strong>
+                            <span>Solicite a revisão da sua pontuação do canal Corban em até 48h após a divulgação
+                                oficial.</span>
+                        </div>
+                        <a href="contestacao-corban.html" class="btn-contestacao">Registre uma contestação</a>
                     </div>
                 </div>
 
+                <!-- ================= ABA CDC ================= -->
                 <div class="ranking-panel" id="rankingCDC" role="tabpanel" aria-labelledby="tabCDC" hidden>
+                    <div class="tools-card">
+                        <div class="input-group">
+                            <label for="searchCDC">Buscar por nome</label>
+                            <input type="search" id="searchCDC" placeholder="Ex: Maria da Silva">
+                        </div>
+                        <button class="btn" type="button" id="clearCDC">Limpar busca</button>
+                    </div>
 
-                    <div class="planilha">
-                        <iframe
-                            src="https://docs.google.com/spreadsheets/d/e/2PACX-1vT2plp5pKLfie10iwP0JmUcp-0bkeAwf1O2XVHp3IC78iJRCwpOxHF9PRGL7A9KrC2kKUcxFpICqscg/pubhtml?gid=2097331612&amp;single=true&amp;widget=true&amp;headers=false"
-                            title="Ranking CDC Eficaz" loading="lazy"></iframe>
+                    <div class="table-wrap">
+                        <table class="ranking-table" id="tableCDC">
+                            <thead>
+                                <tr>
+                                    <th class="col-destaque">Participante</th>
+                                    <th class="col-destaque">Posição no ranking</th>
+                                    <th class="col-destaque">Pontuação Final</th>
+                                    <th class="col-destaque">Meses Elegíveis</th>
+                                    <th>Acumulado Anual</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <div class="loading-message" id="loadingCDC">Carregando dados atualizados do ranking CDC...</div>
+                    <div class="empty-message" id="emptyCDC">Nenhum participante encontrado para essa busca.</div>
+
+                    <div class="contestacao-box">
+                        <div class="contestacao-text">
+                            <strong>Encontrou alguma divergência?</strong>
+                            <span>Solicite a revisão da sua pontuação do canal CDC em até 48h após a divulgação
+                                oficial.</span>
+                        </div>
+                        <a href="contestacao-cdc.html" class="btn-contestacao">Registre uma contestação</a>
                     </div>
                 </div>
 
+                <!-- ================= ABA CFZ ================= -->
                 <div class="ranking-panel" id="rankingCFZ" role="tabpanel" aria-labelledby="tabCFZ" hidden>
+                    <div class="tools-card">
+                        <div class="input-group">
+                            <label for="searchCFZ">Buscar por nome</label>
+                            <input type="search" id="searchCFZ" placeholder="Ex: Maria da Silva">
+                        </div>
+                        <button class="btn" type="button" id="clearCFZ">Limpar busca</button>
+                    </div>
 
-                    <div class="planilha">
-                        <iframe
-                            src="https://docs.google.com/spreadsheets/d/e/2PACX-1vT2plp5pKLfie10iwP0JmUcp-0bkeAwf1O2XVHp3IC78iJRCwpOxHF9PRGL7A9KrC2kKUcxFpICqscg/pubhtml?gid=397212322&amp;single=true&amp;widget=true&amp;headers=false"
-                            title="Ranking CFZ Eficaz" loading="lazy"></iframe>
+                    <div class="table-wrap">
+                        <table class="ranking-table" id="tableCFZ">
+                            <thead>
+                                <tr>
+                                    <th class="col-destaque">Participante</th>
+                                    <th class="col-destaque">Posição no ranking</th>
+                                    <th class="col-destaque">Pontuação Final</th>
+                                    <th class="col-destaque">Meses Elegíveis</th>
+                                    <th>Acumulado Anual</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <div class="loading-message" id="loadingCFZ">Carregando dados atualizados do ranking CFZ...</div>
+                    <div class="empty-message" id="emptyCFZ">Nenhum participante encontrado para essa busca.</div>
+
+                    <div class="contestacao-box">
+                        <div class="contestacao-text">
+                            <strong>Encontrou alguma divergência?</strong>
+                            <span>Solicite a revisão da sua pontuação do canal CFZ em até 48h após a divulgação
+                                oficial.</span>
+                        </div>
+                        <a href="contestacao-cfz.html" class="btn-contestacao">Registre uma contestação</a>
                     </div>
                 </div>
 
+                <!-- ================= ABA INTERNO ================= -->
                 <div class="ranking-panel" id="rankingInterno" role="tabpanel" aria-labelledby="tabInterno" hidden>
-
-                    <div class="planilha">
-                        <iframe
-                            src="https://docs.google.com/spreadsheets/d/e/2PACX-1vT2plp5pKLfie10iwP0JmUcp-0bkeAwf1O2XVHp3IC78iJRCwpOxHF9PRGL7A9KrC2kKUcxFpICqscg/pubhtml?gid=852756287&amp;single=true&amp;widget=true&amp;headers=false"
-                            title="Ranking Interno Eficaz" loading="lazy"></iframe>
+                    <div class="tools-card">
+                        <div class="input-group">
+                            <label for="searchInterno">Buscar por nome</label>
+                            <input type="search" id="searchInterno" placeholder="Ex: Maria da Silva">
+                        </div>
+                        <button class="btn" type="button" id="clearInterno">Limpar busca</button>
                     </div>
+
+                    <div class="table-wrap">
+                        <table class="ranking-table" id="tableInterno">
+                            <thead>
+                                <tr>
+                                    <th class="col-destaque">Participante</th>
+                                    <th class="col-destaque">Posição no ranking</th>
+                                    <th class="col-destaque">Pontuação Final</th>
+                                    <th class="col-destaque">Meses Elegíveis</th>
+                                    <th>Acumulado Anual</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <div class="loading-message" id="loadingInterno">Carregando dados atualizados do ranking Interno...
+                    </div>
+                    <div class="empty-message" id="emptyInterno">Nenhum participante encontrado para essa busca.</div>
+
+                    <div class="contestacao-box">
+                        <div class="contestacao-text">
+                            <strong>Encontrou alguma divergência?</strong>
+                            <span>Solicite a revisão da sua pontuação do canal Interno / Televendas em até 48h após a
+                                divulgação oficial.</span>
+                        </div>
+                        <a href="contestacao-televendas.html" class="btn-contestacao">Registre uma
+                            contestação</a>
+                    </div>
+                </div>
+
+                <div class="table-info">
+                    <span>Pontuação Final = Pontuação Anual / Nº de meses que participou do EFICAZ a partir da
+                        data de admissão (pontuação média) Ranking até:
+                        Mês de Competência</span>
                 </div>
 
             </div>
         </div>
 
-        <!-- tabs -->
+        <!-- Script de Abas, Busca e Carregamento Automático do Google Sheets -->
         <script>
-            const rankingTabs = document.querySelectorAll("[data-ranking-tab]");
-            const rankingPanels = document.querySelectorAll(".ranking-panel");
+            (() => {
+                const SHEET_PUB_ID = "2PACX-1vT2plp5pKLfie10iwP0JmUcp-0bkeAwf1O2XVHp3IC78iJRCwpOxHF9PRGL7A9KrC2kKUcxFpICqscg";
 
-            function abrirRanking(tabSelecionada) {
-                const panelId = tabSelecionada.dataset.rankingTab;
-                const panelSelecionado = document.getElementById(panelId);
+                const CANAIS = [
+                    {
+                        key: "Corban",
+                        gid: "1331015409",
+                        tableId: "tableCorban",
+                        searchId: "searchCorban",
+                        clearId: "clearCorban",
+                        loadingId: "loadingCorban",
+                        emptyId: "emptyCorban"
+                    },
+                    {
+                        key: "CDC",
+                        gid: "2097331612",
+                        tableId: "tableCDC",
+                        searchId: "searchCDC",
+                        clearId: "clearCDC",
+                        loadingId: "loadingCDC",
+                        emptyId: "emptyCDC"
+                    },
+                    {
+                        key: "CFZ",
+                        gid: "397212322",
+                        tableId: "tableCFZ",
+                        searchId: "searchCFZ",
+                        clearId: "clearCFZ",
+                        loadingId: "loadingCFZ",
+                        emptyId: "emptyCFZ"
+                    },
+                    {
+                        key: "Interno",
+                        gid: "852756287",
+                        tableId: "tableInterno",
+                        searchId: "searchInterno",
+                        clearId: "clearInterno",
+                        loadingId: "loadingInterno",
+                        emptyId: "emptyInterno"
+                    }
+                ];
 
-                rankingTabs.forEach((tab) => {
-                    const ativa = tab === tabSelecionada;
+                // 5 colunas principais na ordem exata da primeira aba
+                const COLUNAS_FIXAS = [
+                    { label: "Participante", keys: ["participante", "nome"], destaque: true, isParticipante: true },
+                    { label: "Posição no ranking", keys: ["posicao no ranking", "posicao", "ranking"], destaque: true, isPosicao: true },
+                    { label: "Pontuação Final", keys: ["pontuacao final", "media", "pontuacao media"], destaque: true },
+                    { label: "Meses Elegíveis", keys: ["meses elegiveis", "elegiveis", "meses"], destaque: true },
+                    { label: "Acumulado Anual", keys: ["acumulado anual", "acumulado", "pontuacao anual", "total"], destaque: false }
+                ];
 
-                    tab.classList.toggle("active", ativa);
-                    tab.setAttribute("aria-selected", String(ativa));
-                    tab.setAttribute("tabindex", ativa ? "0" : "-1");
-                });
+                // Ordem cronológica reversa dos meses (apenas os meses presentes na aba serão exibidos)
+                const ORDEM_MESES = [
+                    "dez", "nov", "out", "set", "ago", "jul", "jun", "mai", "abr", "mar", "fev", "jan"
+                ];
 
-                rankingPanels.forEach((panel) => {
-                    const ativo = panel === panelSelecionado;
-
-                    panel.classList.toggle("active", ativo);
-                    panel.hidden = !ativo;
-                });
-
-                /*
-                 * Carrega o iframe mensal apenas quando a tab for aberta
-                 * pela primeira vez. Isso deixa o carregamento inicial mais leve.
-                 */
-                const iframe = panelSelecionado.querySelector("iframe[data-src]");
-
-                if (iframe && !iframe.src) {
-                    iframe.src = iframe.dataset.src;
-                    iframe.removeAttribute("data-src");
+                function normalizeText(value) {
+                    return (value || "")
+                        .toString()
+                        .normalize("NFD")
+                        .replace(/[\u0300-\u036f]/g, "")
+                        .toLowerCase()
+                        .replace(/\s+/g, " ")
+                        .trim();
                 }
-            }
 
-            rankingTabs.forEach((tab, index) => {
-                tab.addEventListener("click", () => {
-                    abrirRanking(tab);
-                });
+                // Parser CSV compatível com vírgulas e aspas do Google Sheets
+                function parseCSV(text) {
+                    const rows = [];
+                    let current = "";
+                    let row = [];
+                    let inQuotes = false;
 
-                tab.addEventListener("keydown", (event) => {
-                    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
-                        return;
+                    for (let i = 0; i < text.length; i++) {
+                        const char = text[i];
+                        const next = text[i + 1];
+
+                        if (char === '"' && inQuotes && next === '"') {
+                            current += '"';
+                            i++;
+                        } else if (char === '"') {
+                            inQuotes = !inQuotes;
+                        } else if (char === "," && !inQuotes) {
+                            row.push(current.trim());
+                            current = "";
+                        } else if ((char === "\n" || (char === "\r" && next === "\n")) && !inQuotes) {
+                            if (char === "\r") i++;
+                            row.push(current.trim());
+                            if (row.some(cell => cell !== "")) rows.push(row);
+                            row = [];
+                            current = "";
+                        } else {
+                            current += char;
+                        }
                     }
 
-                    event.preventDefault();
+                    if (current !== "" || row.length > 0) {
+                        row.push(current.trim());
+                        if (row.some(cell => cell !== "")) rows.push(row);
+                    }
 
-                    const direcao = event.key === "ArrowRight" ? 1 : -1;
-                    const novoIndex =
-                        (index + direcao + rankingTabs.length) % rankingTabs.length;
+                    return rows;
+                }
 
-                    rankingTabs[novoIndex].focus();
-                    abrirRanking(rankingTabs[novoIndex]);
+                // Destaca apenas 1º, 2º e 3º lugar
+                function renderPosicao(valor) {
+                    const limpo = (valor || "").trim();
+                    if (!limpo) return `<span class="position-regular">-</span>`;
+
+                    const matchNum = limpo.match(/\d+/);
+                    const num = matchNum ? parseInt(matchNum[0], 10) : null;
+                    const textoFormatado = /lugar/i.test(limpo)
+                        ? limpo
+                        : (num ? `${num}º Lugar` : limpo);
+
+                    if (num === 1 || num === 2 || num === 3) {
+                        return `<span class="position-badge pos-${num}">${textoFormatado}</span>`;
+                    }
+
+                    return `<span class="position-regular">${textoFormatado}</span>`;
+                }
+
+                function configurarBusca(canal) {
+                    const searchInput = document.getElementById(canal.searchId);
+                    const clearBtn = document.getElementById(canal.clearId);
+                    const table = document.getElementById(canal.tableId);
+                    const emptyMsg = document.getElementById(canal.emptyId);
+
+                    function filtrar() {
+                        const termo = normalizeText(searchInput.value);
+                        const rows = Array.from(table.querySelectorAll("tbody tr"));
+                        let visiveis = 0;
+
+                        rows.forEach(tr => {
+                            const match = normalizeText(tr.innerText).includes(termo);
+                            tr.style.display = match ? "" : "none";
+                            if (match) visiveis++;
+                        });
+
+                        emptyMsg.style.display = rows.length > 0 && visiveis === 0 ? "block" : "none";
+                    }
+
+                    searchInput.addEventListener("input", filtrar);
+                    clearBtn.addEventListener("click", () => {
+                        searchInput.value = "";
+                        filtrar();
+                        searchInput.focus();
+                    });
+                }
+
+                async function carregarPlanilhaCanal(canal) {
+                    const table = document.getElementById(canal.tableId);
+                    const thead = table.querySelector("thead");
+                    const tbody = table.querySelector("tbody");
+                    const loadingEl = document.getElementById(canal.loadingId);
+
+                    loadingEl.style.display = "block";
+
+                    try {
+                        const url = `https://docs.google.com/spreadsheets/d/e/${SHEET_PUB_ID}/pub?gid=${canal.gid}&single=true&output=csv`;
+                        const response = await fetch(url);
+                        if (!response.ok) throw new Error("Falha ao buscar CSV");
+
+                        const csvText = await response.text();
+                        const matriz = parseCSV(csvText);
+
+                        // Localiza a linha de cabeçalho que contém "Participante"
+                        const headerRowIndex = matriz.findIndex(row =>
+                            row.some(cell => normalizeText(cell).includes("participante"))
+                        );
+
+                        if (headerRowIndex === -1) throw new Error("Cabeçalho não localizado");
+
+                        const originalHeaders = matriz[headerRowIndex];
+                        const normalizedHeaders = originalHeaders.map(h => normalizeText(h));
+
+                        const participanteIdx = normalizedHeaders.findIndex(h => h.includes("participante"));
+                        const dataRows = matriz.slice(headerRowIndex + 1).filter(row =>
+                            participanteIdx !== -1 && row[participanteIdx] && row[participanteIdx].trim() !== ""
+                        );
+
+                        // 1. Mapeia as 5 colunas principais na ordem da aba Corban
+                        const usedIndices = new Set();
+                        const colunasPrincipais = COLUNAS_FIXAS.map(col => {
+                            const idx = normalizedHeaders.findIndex((h, i) => !usedIndices.has(i) && col.keys.some(k => h.includes(k)));
+                            if (idx !== -1) usedIndices.add(idx);
+                            return { ...col, sourceIndex: idx };
+                        });
+
+                        // 2. Identifica apenas os meses existentes nesta aba específica
+                        const colunasMeses = [];
+                        normalizedHeaders.forEach((h, idx) => {
+                            if (usedIndices.has(idx) || !h) return;
+                            const mesIndex = ORDEM_MESES.findIndex(m => h.startsWith(m) || h.includes(`/${m}`) || h.includes(m));
+                            colunasMeses.push({
+                                label: originalHeaders[idx].trim(),
+                                sourceIndex: idx,
+                                destaque: false,
+                                orderWeight: mesIndex === -1 ? 99 : mesIndex
+                            });
+                        });
+
+                        // Ordena os meses da aba do mais recente para o mais antigo (ex: Out/2026 -> Mar/2026)
+                        colunasMeses.sort((a, b) => a.orderWeight - b.orderWeight);
+
+                        const colunasFinais = [...colunasPrincipais, ...colunasMeses];
+
+                        // Monta o THEAD (apenas as 4 primeiras colunas recebem class="col-destaque" #2d61ad)
+                        thead.innerHTML = `<tr>${colunasFinais.map(col =>
+                            `<th class="${col.destaque ? "col-destaque" : ""}">${col.label}</th>`
+                        ).join("")}</tr>`;
+
+                        // Monta o TBODY (células sem fundo colorido; apenas 1º, 2º e 3º com destaque)
+                        tbody.innerHTML = dataRows.map(row => {
+                            const cells = colunasFinais.map(col => {
+                                const rawVal = col.sourceIndex !== -1 ? (row[col.sourceIndex] || "-") : "-";
+                                const valorLimpo = rawVal.trim() || "-";
+
+                                if (col.isPosicao) {
+                                    return `<td>${renderPosicao(valorLimpo)}</td>`;
+                                }
+
+                                return `<td class="${col.isParticipante ? "col-participante" : ""}">${valorLimpo}</td>`;
+                            }).join("");
+
+                            return `<tr>${cells}</tr>`;
+                        }).join("");
+
+                    } catch (err) {
+                        console.warn(`Aviso ao carregar aba ${canal.key}:`, err);
+                    } finally {
+                        loadingEl.style.display = "none";
+                    }
+                }
+
+                // Inicializa busca e carrega dados de todos os canais
+                CANAIS.forEach(canal => {
+                    configurarBusca(canal);
+                    carregarPlanilhaCanal(canal);
                 });
-            });
-        </script>
 
+                // Controle das abas
+                const rankingTabs = document.querySelectorAll("[data-ranking-tab]");
+                const rankingPanels = document.querySelectorAll(".ranking-panel");
+
+                function abrirRanking(tabSelecionada) {
+                    const panelId = tabSelecionada.dataset.rankingTab;
+                    const panelSelecionado = document.getElementById(panelId);
+
+                    rankingTabs.forEach((tab) => {
+                        const ativa = tab === tabSelecionada;
+                        tab.classList.toggle("active", ativa);
+                        tab.setAttribute("aria-selected", String(ativa));
+                        tab.setAttribute("tabindex", ativa ? "0" : "-1");
+                    });
+
+                    rankingPanels.forEach((panel) => {
+                        const ativo = panel === panelSelecionado;
+                        panel.classList.toggle("active", ativo);
+                        panel.hidden = !ativo;
+                    });
+                }
+
+                rankingTabs.forEach((tab, index) => {
+                    tab.addEventListener("click", () => abrirRanking(tab));
+
+                    tab.addEventListener("keydown", (event) => {
+                        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                        event.preventDefault();
+                        const direcao = event.key === "ArrowRight" ? 1 : -1;
+                        const novoIndex = (index + direcao + rankingTabs.length) % rankingTabs.length;
+                        rankingTabs[novoIndex].focus();
+                        abrirRanking(rankingTabs[novoIndex]);
+                    });
+                });
+            })();
+        </script>
 
     </section>
 
@@ -633,7 +1222,6 @@
                     gap: 10px;
                 }
 
-
                 .logo-footer {
                     padding: 0;
                     width: 200px;
@@ -666,9 +1254,7 @@
 
             </div>
         </div>
-        </div>
     </section>
-
 
 </body>
 
